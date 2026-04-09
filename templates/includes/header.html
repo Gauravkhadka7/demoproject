@@ -1,0 +1,52 @@
+<header>
+  <!-- place navbar here -->
+  <style>
+    .nav-link {
+      font-size: 1.2rem;
+    }
+
+    .nav-link.active {
+      font-size: 1.3rem;
+      color: #007bff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  </style>
+  <nav class="nav justify-content-center">
+    <a
+      class="nav-link active"
+      href="{% url 'articles:home' %}"
+      aria-current="page"
+      >Home</a
+    >
+    <a class="nav-link" href="{% url 'articles:create' %}">Write</a>
+    {% if user.is_authenticated %}
+
+    <form
+      action="{% url 'accounts:logout' %}"
+      method="post"
+      style="display: inline"
+    >
+      {% csrf_token %}
+      <button
+        type="submit"
+        class="nav-link btn btn-link"
+        style="padding: 0; border: none; background: none"
+      >
+        Logout
+      </button>
+    </form>
+    {% else %}
+    <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+    {% endif %}
+  </nav>
+
+  <script>
+    let navs = document.querySelectorAll(".nav-link");
+    navs.forEach((nav) => {
+      if (nav.href === window.location.href) {
+        nav.classList.add("active");
+      }
+    });
+  </script>
+</header>

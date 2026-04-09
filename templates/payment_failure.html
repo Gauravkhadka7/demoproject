@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Failed - Django Blog{% endblock %}
+
+{% block extra_css %}
+<style>
+  .failure-container {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .failure-card {
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 10px;
+  }
+  
+  .failure-header {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+    color: white;
+    border-radius: 10px 10px 0 0;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  
+  .failure-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: shake 0.5s ease-in-out;
+  }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+  
+  .failure-header h2 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 2rem;
+  }
+  
+  .failure-header p {
+    margin: 0.5rem 0 0 0;
+    font-size: 1.1rem;
+  }
+  
+  .failure-body {
+    padding: 2rem 1.5rem;
+  }
+  
+  .error-message {
+    background: #ffe0e0;
+    border-left: 4px solid #dc3545;
+    padding: 1.5rem;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .error-message h4 {
+    margin-top: 0;
+    color: #dc3545;
+  }
+  
+  .error-message p {
+    margin: 0.5rem 0;
+    color: #666;
+  }
+  
+  .info-section {
+    background: #f0f4ff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .info-item:last-child {
+    border-bottom: none;
+  }
+  
+  .info-label {
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .info-value {
+    color: #666;
+  }
+  
+  .what-next {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .what-next h4 {
+    margin-top: 0;
+    color: #333;
+  }
+  
+  .what-next ul {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+    color: #666;
+  }
+  
+  .what-next li {
+    margin: 0.5rem 0;
+  }
+  
+  .btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  
+  .btn-retry {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  
+  .btn-retry:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .btn-home {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    border-radius: 25px;
+    padding: 10px 30px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .btn-home:hover {
+    background: #f0f4ff;
+  }
+  
+  @media (max-width: 600px) {
+    .btn-group {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="failure-container">
+  <div class="card failure-card">
+    <div class="failure-header">
+      <div class="failure-icon">✕</div>
+      <h2>Payment Failed</h2>
+      <p>Your transaction could not be completed</p>
+    </div>
+    
+    <div class="failure-body">
+      <div class="error-message">
+        <h4>❌ Transaction Status</h4>
+        <p><strong>Reason:</strong> {{ reason|default:"Payment was cancelled or failed" }}</p>
+        {% if oid %}
+          <p><strong>Order ID:</strong> {% if oid %}<code>{{ oid }}</code>{% else %}<em>Not available</em>{% endif %}</p>
+        {% endif %}
+      </div>
+      
+      <div class="what-next">
+        <h4>What You Can Do:</h4>
+        <ul>
+          <li>Check your eSewa account balance ensures sufficient funds</li>
+          <li>Verify you entered the correct payment details</li>
+          <li>Try again with the same or different amount</li>
+          <li>Contact support if the issue persists</li>
+        </ul>
+      </div>
+      
+      <div class="info-section">
+        <h4 style="margin-top: 0; color: #333;">Transaction Details</h4>
+        {% if oid %}
+          <div class="info-item">
+            <span class="info-label">Order ID:</span>
+            <span class="info-value" style="word-break: break-all;">{{ oid }}</span>
+          </div>
+        {% endif %}
+        <div class="info-item">
+          <span class="info-label">Time:</span>
+          <span class="info-value">{{ "now"|date:"M d, Y H:i:s" }}</span>
+        </div>
+      </div>
+      
+      <div class="btn-group">
+        <a href="{% url 'accounts:payment' %}" class="btn-retry">
+          <i class="fas fa-redo me-2"></i>Try Again
+        </a>
+        <a href="{% url 'articles:home' %}" class="btn-home">
+          <i class="fas fa-home me-2"></i>Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %} {% block content %}
+<div class="card text-start">
+  <div class="card-body">
+    <h4 class="card-title">{{article.title}}</h4>
+    <p class="card-text">{{article.content | safe}}</p>
+  </div>
+</div>
+
+{% endblock content %} {% block extra_js %}{% endblock extra_js %}

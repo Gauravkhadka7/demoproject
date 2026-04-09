@@ -1,0 +1,4 @@
+{% extends "base.html" %} {% block content %} {% for article in articles %} 
+{% include "components/article_card.html" with article=article %} {% empty %}
+<p>No Articles</p>
+{% endfor %} {% endblock content %} {% block extra_js %} {% endblock extra_js %}
