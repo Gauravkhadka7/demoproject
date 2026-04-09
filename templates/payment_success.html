@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Successful - Django Blog{% endblock %}
+
+{% block extra_css %}
+<style>
+  .success-container {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .success-card {
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 10px;
+  }
+  
+  .success-header {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border-radius: 10px 10px 0 0;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  
+  .success-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: scaleUp 0.5s ease-in-out;
+  }
+  
+  @keyframes scaleUp {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .success-header h2 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 2rem;
+  }
+  
+  .success-header p {
+    margin: 0.5rem 0 0 0;
+    font-size: 1.1rem;
+  }
+  
+  .success-body {
+    padding: 2rem 1.5rem;
+  }
+  
+  .receipt-section {
+    background: #f0f4ff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .receipt-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .receipt-item:last-child {
+    border-bottom: none;
+  }
+  
+  .receipt-label {
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .receipt-value {
+    color: #667eea;
+    font-weight: 600;
+  }
+  
+  .reference-id {
+    background: white;
+    border: 2px solid #28a745;
+    border-radius: 5px;
+    padding: 1rem;
+    margin: 1rem 0;
+    text-align: center;
+  }
+  
+  .reference-id label {
+    display: block;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 0.5rem;
+  }
+  
+  .reference-id span {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #28a745;
+    font-family: monospace;
+    word-break: break-all;
+  }
+  
+  .pending-notice {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  
+  .btn-home {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  
+  .btn-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .btn-secondary {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    border-radius: 25px;
+    padding: 10px 30px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .btn-secondary:hover {
+    background: #f0f4ff;
+  }
+  
+  @media (max-width: 600px) {
+    .btn-group {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="success-container">
+  <div class="card success-card">
+    <div class="success-header">
+      <div class="success-icon">✓</div>
+      <h2>Payment Successful!</h2>
+      <p>Your transaction has been completed</p>
+    </div>
+    
+    <div class="success-body">
+      {% if pending_verification %}
+        <div class="pending-notice">
+          <strong>⏳ Status:</strong> Payment received and pending verification. Please wait while we confirm your transaction.
+        </div>
+      {% endif %}
+      
+      <div class="receipt-section">
+        <h4 style="margin-top: 0; color: #333;">Payment Receipt</h4>
+        
+        <div class="receipt-item">
+          <span class="receipt-label">Transaction ID:</span>
+          <span class="receipt-value">{{ payment.transaction_id }}</span>
+        </div>
+        
+        <div class="receipt-item">
+          <span class="receipt-label">Amount Paid:</span>
+          <span class="receipt-value">Rs. {{ payment.amount }}</span>
+        </div>
+        
+        <div class="receipt-item">
+          <span class="receipt-label">Status:</span>
+          <span class="receipt-value" style="text-transform: capitalize;">{{ payment.status }}</span>
+        </div>
+        
+        <div class="receipt-item">
+          <span class="receipt-label">Payment Date:</span>
+          <span class="receipt-value">{{ payment.updated_at|date:"M d, Y H:i" }}</span>
+        </div>
+        
+        {% if refId %}
+          <div class="reference-id">
+            <label>eSewa Reference ID:</label>
+            <span>{{ refId }}</span>
+          </div>
+        {% endif %}
+      </div>
+      
+      {% if payment.description %}
+        <div style="background: #f9f9f9; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+          <strong>Description:</strong>
+          <p style="margin: 0.5rem 0; color: #666;">{{ payment.description }}</p>
+        </div>
+      {% endif %}
+      
+      <div class="btn-group">
+        <a href="{% url 'articles:home' %}" class="btn-home">
+          <i class="fas fa-home me-2"></i>Back to Home
+        </a>
+        <a href="{% url 'accounts:payment' %}" class="btn-secondary">
+          <i class="fas fa-plus me-2"></i>Make Another Payment
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

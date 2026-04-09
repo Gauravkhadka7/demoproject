@@ -1,0 +1,24 @@
+<div class="card text-start">
+  <div class="card-body">
+    <h4 class="card-title">{{ article.title|default:"Untitled Article" }}</h4>
+    <p class="card-text">{{ article.content | truncatewords:200 | safe | default:"No content available" }}</p>
+    {% if article.slug %}
+      <a
+        name="Read {{article.title}}"
+        class="btn btn-primary"
+        href="{% url 'articles:detail' article.slug %}"
+        >Read Article</a
+      >
+      <a
+        class="btn btn-success"
+        href="{% url 'accounts:payment' %}?description={{ 'Payment for article: '|add:article.title|urlencode }}"
+        >Pay via eSewa</a
+      >
+      <a class="btn btn-danger" href="{% url 'articles:delete' article.slug %}"
+        >Delete Article</a
+      >
+    {% else %}
+      <span class="text-muted">Article unavailable (missing slug)</span>
+    {% endif %}
+  </div>
+</div>

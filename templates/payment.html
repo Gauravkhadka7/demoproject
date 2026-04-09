@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}eSewa Payment{% endblock %}
+
+{% block extra_css %}
+<style>
+  .esewa-container {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .esewa-card {
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 10px;
+  }
+  
+  .esewa-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px 10px 0 0;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  
+  .esewa-body {
+    padding: 2rem 1.5rem;
+  }
+  
+  .esewa-info {
+    background: #f0f4ff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .amount-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #667eea;
+    text-align: center;
+    margin: 1rem 0;
+  }
+  
+  .transaction-id {
+    font-size: 0.85rem;
+    color: #666;
+    word-break: break-all;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 1rem 0;
+  }
+  
+  .btn-esewa {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 14px 30px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+  }
+  
+  .btn-esewa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .security-note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 1rem;
+  }
+  
+  .back-link {
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+  
+  .back-link a {
+    color: #667eea;
+    text-decoration: none;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="esewa-container">
+  <div class="card esewa-card">
+    <div class="esewa-header">
+      <h2>eSewa Payment</h2>
+      <p>Complete your payment securely</p>
+    </div>
+    
+    <div class="esewa-body">
+      <div class="esewa-info">
+        <p><strong>Transaction ID:</strong></p>
+        <div class="transaction-id">{{ pid }}</div>
+        
+        <p style="margin-top: 1.5rem;"><strong>Amount to Pay:</strong></p>
+        <div class="amount-display">Rs. {{ amount }}</div>
+        
+        {% if description %}
+          <p style="margin-top: 1rem;"><strong>Description:</strong></p>
+          <p style="color: #666; margin: 0.5rem 0;">{{ description }}</p>
+        {% endif %}
+      </div>
+      
+      <form action="{{ esewa_url }}" method="POST" id="esewaForm">
+        <!-- eSewa Payment Parameters -->
+        <input value="{{ amount }}" name="amt" type="hidden">
+        <input value="0" name="pdc" type="hidden">
+        <input value="0" name="psc" type="hidden">
+        <input value="0" name="txAmt" type="hidden">
+        <input value="{{ amount }}" name="tAmt" type="hidden">
+        
+        <input value="{{ pid }}" name="pid" type="hidden">
+        <input value="EPAYTEST" name="scd" type="hidden">
+
+        <input value="{{ success_url }}" name="su" type="hidden">
+        <input value="{{ failure_url }}" name="fu" type="hidden">
+
+        <button type="submit" class="btn-esewa">
+          <i class="fas fa-lock me-2"></i>Pay with eSewa
+        </button>
+      </form>
+      
+      <div class="security-note">
+        <i class="fas fa-shield-alt"></i>
+        Your payment is secure and encrypted
+      </div>
+      
+      <div class="back-link">
+        <a href="{% url 'accounts:payment' %}">← Change Amount</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
